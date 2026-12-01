@@ -3,6 +3,7 @@ import { business } from '../content/business';
 import { classStyles } from '../content/classes';
 import { formatUsd, introOffer } from '../content/pricing';
 import { teachers } from '../content/teachers';
+import { summarizeOpeningHours } from '../lib/hours';
 import { asset } from '../lib/paths';
 import { ClassGlyph, IntensityPetals } from './art/class-glyphs';
 import { PergolaHorizon, PetalRow, RippleRings, Strata } from './art/dividers';
@@ -78,7 +79,7 @@ function HeroFooter({ addressNote }: { addressNote: ReactNode }) {
   return (
     <div className="mt-7 max-w-[34rem] space-y-3 sm:mt-9">
       <NextClassChip variant="chip" />
-      <p className="text-sm font-medium tracking-wide opacity-80">{addressNote}</p>
+      {addressNote ? <p className="text-sm font-medium tracking-wide opacity-80">{addressNote}</p> : null}
     </div>
   );
 }
@@ -451,6 +452,7 @@ export function VisitStudioBand({
   landmarkNote: ReactNode;
   contactCta: ReactNode;
 }) {
+  const hoursSummary = summarizeOpeningHours(business.hours);
   return (
     <section aria-labelledby="find-studio-heading" className="ends-dusk relative">
       <Strata from="var(--day-midday)" to="var(--day-dusk-1)" variant={1} />
@@ -458,36 +460,42 @@ export function VisitStudioBand({
         <div className="wrap grid items-center gap-x-10 gap-y-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionTitle id="find-studio-heading" eyebrow={eyebrow} heading={heading} align="start" />
-            <p className="display-md mt-6 text-ink">{business.address.formatted}</p>
-            <p className="mt-2 text-[1.05rem] text-ink/80">{landmarkNote}</p>
+            {business.address.formatted ? (
+              <p className="display-md mt-6 text-ink">{business.address.formatted}</p>
+            ) : null}
+            {landmarkNote ? <p className="mt-2 text-[1.05rem] text-ink/80">{landmarkNote}</p> : null}
 
-            <ul className="mt-6 space-y-2.5 text-[0.98rem] text-ink">
-              {business.gettingThere.map((note) => (
-                <li key={note} className="flex items-start gap-3">
-                  <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-leaf" />
-                  <span>{note}</span>
-                </li>
-              ))}
-            </ul>
+            {business.gettingThere.length > 0 ? (
+              <ul className="mt-6 space-y-2.5 text-[0.98rem] text-ink">
+                {business.gettingThere.map((note) => (
+                  <li key={note} className="flex items-start gap-3">
+                    <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-leaf" />
+                    <span>{note}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
 
-            <div className="mt-8 rounded-[2.2rem_3rem_2.4rem_2.8rem] bg-surface/80 p-6 ring-[1.5px] ring-line">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="eyebrow">Studio hours</h3>
-                <span className="inline-flex items-center gap-2 rounded-full border border-line bg-band/70 px-3 py-1 text-xs font-medium text-ink">
-                  <span className="size-2 rounded-full bg-saffron" aria-hidden="true" />
-                  <OpenBadge hours={business.hours} />
-                </span>
+            {hoursSummary.length > 0 ? (
+              <div className="mt-8 rounded-[2.2rem_3rem_2.4rem_2.8rem] bg-surface/80 p-6 ring-[1.5px] ring-line">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="eyebrow">Studio hours</h3>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-line bg-band/70 px-3 py-1 text-xs font-medium text-ink">
+                    <span className="size-2 rounded-full bg-saffron" aria-hidden="true" />
+                    <OpenBadge hours={business.hours} />
+                  </span>
+                </div>
+                <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-8 gap-y-1.5 text-[0.98rem]">
+                  {hoursSummary.map((row) => (
+                    <div key={row.days} className="contents">
+                      <dt className="font-medium text-ink">{row.days}</dt>
+                      <dd className="tabular text-muted">{row.hours}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <TimeZoneNote />
               </div>
-              <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-8 gap-y-1.5 text-[0.98rem]">
-                <dt className="font-medium text-ink">Monday – Friday</dt>
-                <dd className="tabular text-muted">06:00 – 20:30</dd>
-                <dt className="font-medium text-ink">Saturday</dt>
-                <dd className="tabular text-muted">07:00 – 18:00</dd>
-                <dt className="font-medium text-ink">Sunday</dt>
-                <dd className="tabular text-muted">07:30 – 13:00</dd>
-              </dl>
-              <TimeZoneNote />
-            </div>
+            ) : null}
           </div>
 
           <div className="lg:col-span-7">

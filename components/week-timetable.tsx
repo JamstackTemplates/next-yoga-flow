@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { business } from '../content/business';
 import { classStyleById, classStyles } from '../content/classes';
 import { teacherById, teachers } from '../content/teachers';
 import {
@@ -599,7 +600,7 @@ export function WeekTimetable() {
           Plain Print Timetable Table (hidden on screen, visible when printing)
          ================================================================= */}
       <table className="print-timetable-table hidden">
-        <caption>Sunrise Lotus Yoga — Weekly Timetable</caption>
+        <caption>{business.name} — Weekly Timetable</caption>
         <thead>
           <tr>
             <th scope="col">Day</th>

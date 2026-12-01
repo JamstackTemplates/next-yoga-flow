@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
+import { business, useDemoHours } from '../content/business.ts';
 import { classStyles, type PropId } from '../content/classes.ts';
 import { frontDeskRule, introOffer, passes } from '../content/pricing.ts';
 import { teachers } from '../content/teachers.ts';
 import { rooms, timetable, type RoomId, type TimetableSession } from '../content/timetable.ts';
+import { parseOpeningHours } from '../lib/hours.ts';
 import { validateStudioContent, type StudioDataset } from '../lib/schedule.ts';
 import { businessStructuredData, jsonLd } from '../lib/structured-data.ts';
 
@@ -13,9 +14,11 @@ type MutableDataset = {
   [K in keyof StudioDataset]: StudioDataset[K] extends readonly (infer T)[] ? T[] : StudioDataset[K];
 };
 
+const sampleHours = parseOpeningHours('Mo-Fr 06:00–20:30; Sa 07:00–18:00; Su 07:30–13:00');
+
 function baseData(): MutableDataset {
   return {
-    business,
+    business: { ...business, hours: sampleHours },
     classes: [...classStyles],
     teachers: [...teachers],
     sessions: timetable.map((s) => ({ ...s })),
@@ -26,7 +29,9 @@ function baseData(): MutableDataset {
 }
 
 test('studio content passes full validation', () => {
-  assert.doesNotThrow(() => validateStudioContent(baseData()));
+  assert.doesNotThrow(() =>
+    validateStudioContent({ ...baseData(), business }, { checkSessionHours: useDemoHours }),
+  );
 });
 
 test('non-unique or non-URL-safe IDs fail with item-specific errors', () => {
@@ -154,9 +159,23 @@ test('structured data derives ExerciseGym, hours, address and USD Offer from con
   assert.equal(schema['@type'], 'ExerciseGym');
   assert.equal(schema.name, business.name);
   assert.equal(schema.email, business.email);
-  assert.equal(schema.telephone, business.phone);
-  assert.equal(schema.address.streetAddress, business.address.street);
-  assert.equal(schema.openingHoursSpecification.length, 7);
+  if (business.phone) {
+    assert.equal(schema.telephone, business.phone);
+  } else {
+    assert.equal('telephone' in schema, false);
+  }
+  if (business.address.formatted) {
+    assert.equal(schema.address, business.address.formatted);
+  } else {
+    assert.equal('address' in schema, false);
+  }
+  const expectedOpenDays = business.hours.filter((h) => h.opens && h.closes).length;
+  if (expectedOpenDays > 0) {
+    assert.ok(schema.openingHoursSpecification);
+    assert.equal(schema.openingHoursSpecification.length, expectedOpenDays);
+  } else {
+    assert.equal('openingHoursSpecification' in schema, false);
+  }
   assert.equal(schema.makesOffer['@type'], 'Offer');
   assert.equal(schema.makesOffer.price, introOffer.price);
   assert.equal(schema.makesOffer.priceCurrency, 'USD');

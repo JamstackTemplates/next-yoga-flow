@@ -8,13 +8,13 @@ import {
   UnrolledMatBand,
   type FaqEntry,
 } from '../../components/inner-sections';
+import { business } from '../../content/business';
 import { introOffer } from '../../content/pricing';
 import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'New here',
-  description:
-    'Start with the $45 Sunrise Fortnight at Sunrise Lotus Yoga: 14 days of unlimited gentle classes by Lake Merritt, passes and prices, what to bring and answers for first-timers.',
+  description: `Start with the $45 Sunrise Fortnight at ${business.name}: 14 days of unlimited gentle classes, passes and prices, what to bring and answers for first-timers.`,
   alternates: { canonical: absoluteUrl('/new-here/') },
 };
 
@@ -61,7 +61,7 @@ export default function NewHerePage() {
   return (
     <>
       <NewHereHero
-        eyebrow="Welcome to Sunrise Lotus"
+        eyebrow={`Welcome to ${business.name}`}
         ctaLabel="Ask about your first class"
         secondaryLabel="See this week’s timetable"
       />

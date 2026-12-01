@@ -7,13 +7,13 @@ import {
   type SteppingStone,
 } from '../../components/inner-sections';
 import { PageHead } from '../../components/page-head';
+import { business } from '../../content/business';
 import { formatUsd, introOffer } from '../../content/pricing';
 import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Classes',
-  description:
-    'Nine gentle yoga styles at Sunrise Lotus Yoga: Sunrise Flow, Gentle Hatha, Slow Flow, Yin, Restorative, Prenatal, Chair Yoga, Yoga Nidra and Breathwork.',
+  description: `Nine gentle yoga styles at ${business.name}: Sunrise Flow, Gentle Hatha, Slow Flow, Yin, Restorative, Prenatal, Chair Yoga, Yoga Nidra and Breathwork.`,
   alternates: { canonical: absoluteUrl('/classes/') },
 };
 

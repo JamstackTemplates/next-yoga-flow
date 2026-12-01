@@ -11,6 +11,63 @@ export interface OpeningHours {
 }
 const clock = /^([01]\d|2[0-3]):[0-5]\d$/;
 const minutes = (value: string) => Number(value.slice(0, 2)) * 60 + Number(value.slice(3));
+
+export function parseOpeningHours(schedule: string): OpeningHours[] {
+  if (!schedule.trim()) return [];
+  const days = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+  const hours: OpeningHours[] = DAYS.map(day => ({ day }));
+  for (const rawEntry of schedule.split(';')) {
+    const entry = rawEntry.trim();
+    if (!entry) continue;
+    const match = /^([A-Za-z]{2})(?:-([A-Za-z]{2}))? (\d{2}:\d{2})[–-](\d{2}:\d{2})$/.exec(entry);
+    if (!match) throw new Error(`Invalid opening hours: ${entry}`);
+    const [, start, end, opens, closes] = match;
+    const first = days.indexOf(start);
+    const last = days.indexOf(end ?? start);
+    if (first < 0 || last < first) throw new Error(`Invalid opening days: ${entry}`);
+    for (let day = first; day <= last; day++) {
+      if (hours[day].opens) throw new Error(`Opening hours repeat ${hours[day].day}`);
+      hours[day] = { day: hours[day].day, opens, closes };
+    }
+  }
+  validateHours(hours);
+  return hours;
+}
+
+const SHORT_DAY_LABEL: Record<Day, string> = {
+  Monday: 'Mon',
+  Tuesday: 'Tue',
+  Wednesday: 'Wed',
+  Thursday: 'Thu',
+  Friday: 'Fri',
+  Saturday: 'Sat',
+  Sunday: 'Sun',
+};
+
+/** Group consecutive weekdays with identical hours into compact display rows. */
+export function summarizeOpeningHours(
+  hours: readonly OpeningHours[],
+  shortDays = false,
+): { days: string; hours: string }[] {
+  if (hours.length === 0) return [];
+  const rows: { start: Day; end: Day; hours: string }[] = [];
+  for (const entry of hours) {
+    const label = entry.opens && entry.closes ? `${entry.opens} – ${entry.closes}` : 'Closed';
+    const prev = rows.at(-1);
+    if (prev && prev.hours === label) {
+      prev.end = entry.day;
+    } else {
+      rows.push({ start: entry.day, end: entry.day, hours: label });
+    }
+  }
+  return rows.map(r => {
+    const fmt = (d: Day) => (shortDays ? SHORT_DAY_LABEL[d] : d);
+    return {
+      days: r.start === r.end ? r.start : `${fmt(r.start)} – ${fmt(r.end)}`,
+      hours: r.hours,
+    };
+  });
+}
 export function validateHours(hours: readonly OpeningHours[]): void {
   for (const day of DAYS) {
     const matches = hours.filter(entry => entry.day === day);

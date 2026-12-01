@@ -232,15 +232,18 @@ function assertWholePositivePrice(label: string, price: number): void {
  * Validate all studio content collections and cross-references.
  * Throws an actionable, item-specific error for any broken owner edit.
  */
-export function validateStudioContent(data: StudioDataset = {
-  business,
-  classes: classStyles,
-  teachers,
-  sessions: timetable,
-  rooms,
-  introOffer,
-  passes,
-}): void {
+export function validateStudioContent(
+  data: StudioDataset = {
+    business,
+    classes: classStyles,
+    teachers,
+    sessions: timetable,
+    rooms,
+    introOffer,
+    passes,
+  },
+  options: { checkSessionHours?: boolean } = {},
+): void {
   // Business & hours
   for (const key of ['name', 'tagline', 'introduction', 'metaDescription', 'email'] as const) {
     if (!data.business[key].trim()) throw new Error(`business.${key}: required`);
@@ -248,11 +251,10 @@ export function validateStudioContent(data: StudioDataset = {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.business.email)) {
     throw new Error(`business.email "${data.business.email}": valid public email required`);
   }
-  if (!data.business.address.formatted.trim()) throw new Error('business.address.formatted: required');
   if (!data.business.enquiries.title.trim()) throw new Error('business.enquiries.title: required');
   if (!data.business.enquiries.introduction.trim()) throw new Error('business.enquiries.introduction: required');
   if (!data.business.enquiries.usefulToInclude.length) throw new Error('business.enquiries.usefulToInclude: required');
-  validateHours(data.business.hours);
+  if (data.business.hours.length) validateHours(data.business.hours);
 
   // Classes
   const classIds = assertUniqueSlugIds('class', data.classes);
@@ -348,14 +350,16 @@ export function validateStudioContent(data: StudioDataset = {
 
     const startMin = parseClockMinutes(session.start);
     const endMin = startMin + session.durationMinutes;
-    const dayHours = hoursByWeekday.get(session.day);
-    if (!dayHours) {
-      throw new Error(`session "${session.id}": studio is closed on ${WEEKDAY_NAMES[session.day].full}`);
-    }
-    if (startMin < dayHours.opens || endMin > dayHours.closes) {
-      throw new Error(
-        `session "${session.id}": ${session.start}–${formatMinutesAsClock(endMin)} falls outside ${WEEKDAY_NAMES[session.day].full} opening hours (${formatMinutesAsClock(dayHours.opens)}–${formatMinutesAsClock(dayHours.closes)})`,
-      );
+    if ((options.checkSessionHours ?? true) && data.business.hours.length > 0) {
+      const dayHours = hoursByWeekday.get(session.day);
+      if (!dayHours) {
+        throw new Error(`session "${session.id}": studio is closed on ${WEEKDAY_NAMES[session.day].full}`);
+      }
+      if (startMin < dayHours.opens || endMin > dayHours.closes) {
+        throw new Error(
+          `session "${session.id}": ${session.start}–${formatMinutesAsClock(endMin)} falls outside ${WEEKDAY_NAMES[session.day].full} opening hours (${formatMinutesAsClock(dayHours.opens)}–${formatMinutesAsClock(dayHours.closes)})`,
+        );
+      }
     }
 
     const bucketKey = `${session.day}:${session.room}`;

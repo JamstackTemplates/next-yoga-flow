@@ -26,15 +26,8 @@ export function businessStructuredData() {
     email: business.email,
     ...(business.phone ? { telephone: business.phone } : {}),
     ...(url ? { url } : {}),
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: business.address.street,
-      addressLocality: business.address.city,
-      addressRegion: business.address.state,
-      postalCode: business.address.postalCode,
-      addressCountry: business.address.country,
-    },
-    openingHoursSpecification,
+    ...(business.address.formatted ? { address: business.address.formatted } : {}),
+    ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
     makesOffer: {
       '@type': 'Offer',
       name: introOffer.name,

@@ -1,8 +1,10 @@
 import { business } from '../content/business';
+import { summarizeOpeningHours } from '../lib/hours';
 import { Strata } from './art/dividers';
 import { LotusSunMark } from './art/lotus-sun-mark';
 import { OpenBadge } from './open-badge';
 import { SiteLink } from './site-link';
+import { footerLocality, footerTagline } from './studio-details';
 import { TimeZoneNote } from './time-zone-note';
 
 const FOOTER_LINKS = [
@@ -15,6 +17,11 @@ const FOOTER_LINKS = [
 ] as const;
 
 export function SiteFooter() {
+  const split = /^(.+?)\s+(Yoga Studio|Yoga|Pilates & Yoga|Movement Studio)$/i.exec(business.name.trim());
+  const wordmarkPrimary = split ? split[1] : business.name;
+  const wordmarkSubtitle = [split ? split[2] : '', footerLocality].filter(Boolean).join(' · ');
+  const hoursSummary = summarizeOpeningHours(business.hours, true);
+
   return (
     <footer className="relative text-pond-ink">
       {/* Shoreline: the band above settles into the evening pond */}
@@ -53,51 +60,60 @@ export function SiteFooter() {
       <div className="wrap relative py-14 sm:pt-10">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand & address */}
-          <div className="md:col-span-5">
+          <div className={hoursSummary.length > 0 ? 'md:col-span-5' : 'md:col-span-8'}>
             <SiteLink href="/" className="inline-flex items-center gap-3 text-pond-ink no-underline hover:no-underline">
               <LotusSunMark className="size-11 shrink-0" />
               <span className="flex flex-col leading-none">
-                <span className="font-display text-xl text-pond-ink">Sunrise Lotus</span>
-                <span className="mt-1 text-[0.68rem] font-semibold tracking-[0.28em] uppercase text-pond-muted">
-                  YOGA · LAKE MERRITT
-                </span>
+                <span className="font-display text-xl text-pond-ink">{wordmarkPrimary}</span>
+                {wordmarkSubtitle ? (
+                  <span className="mt-1 text-[0.68rem] font-semibold tracking-[0.28em] uppercase text-pond-muted">
+                    {wordmarkSubtitle}
+                  </span>
+                ) : null}
               </span>
             </SiteLink>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-pond-muted">
-              {business.address.formatted} — {business.address.landmark}.
-            </p>
+            {business.address.formatted ? (
+              <p className="mt-5 max-w-sm text-sm leading-relaxed text-pond-muted">
+                {business.address.formatted}
+                {business.address.landmark ? ` — ${business.address.landmark}` : ''}.
+              </p>
+            ) : null}
             <div className="mt-4 flex flex-col gap-1.5 text-sm">
               <a className="w-fit text-pond-accent underline hover:text-pond-ink" href={`mailto:${business.email}`}>
                 {business.email}
               </a>
-              <a className="w-fit tabular text-pond-ink/90 hover:text-pond-accent" href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}>
-                {business.phone}
-              </a>
+              {business.phone ? (
+                <a className="w-fit tabular text-pond-ink/90 hover:text-pond-accent" href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}>
+                  {business.phone}
+                </a>
+              ) : null}
             </div>
           </div>
 
           {/* Studio hours & live OpenBadge */}
-          <div className="md:col-span-4">
-            <h2 className="font-sans text-xs font-semibold tracking-[0.18em] uppercase text-pond-muted">
-              Studio hours
-            </h2>
-            <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-pond-line bg-pond/80 px-3.5 py-1.5 text-xs font-medium text-pond-ink">
-              <span className="size-2 rounded-full bg-saffron" aria-hidden="true" />
-              <OpenBadge hours={business.hours} />
-            </p>
-            <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 text-sm text-pond-muted">
-              <dt className="text-pond-ink">Mon – Fri</dt>
-              <dd className="tabular">06:00 – 20:30</dd>
-              <dt className="text-pond-ink">Saturday</dt>
-              <dd className="tabular">07:00 – 18:00</dd>
-              <dt className="text-pond-ink">Sunday</dt>
-              <dd className="tabular">07:30 – 13:00</dd>
-            </dl>
-            <TimeZoneNote className="text-pond-muted" />
-          </div>
+          {hoursSummary.length > 0 ? (
+            <div className="md:col-span-4">
+              <h2 className="font-sans text-xs font-semibold tracking-[0.18em] uppercase text-pond-muted">
+                Studio hours
+              </h2>
+              <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-pond-line bg-pond/80 px-3.5 py-1.5 text-xs font-medium text-pond-ink">
+                <span className="size-2 rounded-full bg-saffron" aria-hidden="true" />
+                <OpenBadge hours={business.hours} />
+              </p>
+              <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5 text-sm text-pond-muted">
+                {hoursSummary.map((row) => (
+                  <div key={row.days} className="contents">
+                    <dt className="text-pond-ink">{row.days}</dt>
+                    <dd className="tabular">{row.hours}</dd>
+                  </div>
+                ))}
+              </dl>
+              <TimeZoneNote className="text-pond-muted" />
+            </div>
+          ) : null}
 
           {/* Site navigation */}
-          <nav aria-label="Footer" className="md:col-span-3">
+          <nav aria-label="Footer" className={hoursSummary.length > 0 ? 'md:col-span-3' : 'md:col-span-4'}>
             <h2 className="font-sans text-xs font-semibold tracking-[0.18em] uppercase text-pond-muted">
               Explore
             </h2>
@@ -114,7 +130,7 @@ export function SiteFooter() {
         </div>
 
         <div className="relative mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-pond-line pt-6 pb-36 text-xs text-pond-muted sm:pb-0 lg:mr-60 xl:mr-52">
-          <p>{business.name} · Gentle classes by Lake Merritt, Oakland</p>
+          <p>{footerTagline ? `${business.name} · ${footerTagline}` : business.name}</p>
           <span title="Made with love by jamstacks.net">
             with <span role="img" aria-label="love">❤️</span>{' '}
             <a className="text-pond-accent no-underline hover:underline" href="https://jamstacks.net">

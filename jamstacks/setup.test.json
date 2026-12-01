@@ -1,0 +1,28 @@
+{
+  "domain": "cedar-tide-yoga.example",
+  "values": {
+    "name": "Cedar & Tide Yoga",
+    "timeZone": "Europe/London",
+    "description": "Unhurried yoga in central Bath: morning flow, yin, restorative and prenatal sessions, a weekly schedule, warm teachers and a two-week intro pass.",
+    "headline": "Slow breath. Steady movement for every body.",
+    "introduction": "Calm café-side rooms in Bath, from early morning flow to evening restorative & yin. Mats, blankets and herbal tea are all here.",
+    "email": "hello@cedar-tide-yoga.example",
+    "phone": "+44 1225 496 031",
+    "address": {
+      "streetAddress": "18 Walcot Street, Artisan Quarter",
+      "addressLocality": "Bath",
+      "addressRegion": "Somerset",
+      "postalCode": "BA1 5BN",
+      "addressCountry": "GB"
+    },
+    "hours": {
+      "monday": "07:00–20:00",
+      "tuesday": "07:00–20:00",
+      "wednesday": "07:00–20:00",
+      "thursday": "07:00–20:00",
+      "friday": "07:00–19:00",
+      "saturday": "08:00–16:00",
+      "sunday": ""
+    }
+  }
+}

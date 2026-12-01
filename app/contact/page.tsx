@@ -7,6 +7,7 @@ import { OpenBadge } from '../../components/open-badge';
 import { PageHead } from '../../components/page-head';
 import { TimeZoneNote } from '../../components/time-zone-note';
 import { business } from '../../content/business';
+import { summarizeOpeningHours } from '../../lib/hours';
 import { mapDirectionsUrl, mapSearchUrl } from '../../lib/maps';
 import { absoluteUrl } from '../../lib/paths';
 import { site } from '../../lib/site';
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const hosted = Boolean(site.jamstacksSite && site.jamstacksEmbedUrl);
+  const hoursSummary = summarizeOpeningHours(business.hours);
 
   return (
     <>
@@ -55,14 +57,19 @@ export default function ContactPage() {
                     at{' '}
                     <a className="text-link font-medium" href={`mailto:${business.email}`}>
                       {business.email}
-                    </a>{' '}
-                    or call{' '}
-                    <a
-                      className="text-link tabular font-medium"
-                      href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
-                    >
-                      {business.phone}
                     </a>
+                    {business.phone ? (
+                      <>
+                        {' '}
+                        or call{' '}
+                        <a
+                          className="text-link tabular font-medium"
+                          href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
+                        >
+                          {business.phone}
+                        </a>
+                      </>
+                    ) : null}
                     . We reply by email, usually the same day, to confirm what’s possible.
                   </p>
                   <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -110,95 +117,107 @@ export default function ContactPage() {
                   </dd>
                 </div>
 
-                <div>
-                  <dt className="eyebrow">Phone</dt>
-                  <dd className="mt-1">
-                    <a
-                      className="text-link tabular text-base font-medium"
-                      href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
-                    >
-                      {business.phone}
-                    </a>
-                  </dd>
-                </div>
+                {business.phone ? (
+                  <div>
+                    <dt className="eyebrow">Phone</dt>
+                    <dd className="mt-1">
+                      <a
+                        className="text-link tabular text-base font-medium"
+                        href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
+                      >
+                        {business.phone}
+                      </a>
+                    </dd>
+                  </div>
+                ) : null}
 
-                <div>
-                  <dt className="eyebrow">Address</dt>
-                  <dd className="mt-1 text-ink">
-                    <p className="font-medium">{business.address.formatted}</p>
-                    <p className="mt-0.5 text-muted">
-                      Located {business.address.landmark}.
-                    </p>
-                    <div className="mt-2 flex flex-wrap gap-4 text-xs font-medium">
-                      <a
-                        href={mapDirectionsUrl(business.address.formatted)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-link"
-                      >
-                        Directions
-                      </a>
-                      <a
-                        href={mapSearchUrl(business.address.formatted)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-link"
-                      >
-                        Open in Google Maps
-                      </a>
+                {business.address.formatted ? (
+                  <div>
+                    <dt className="eyebrow">Address</dt>
+                    <dd className="mt-1 text-ink">
+                      <p className="font-medium">{business.address.formatted}</p>
+                      {business.address.landmark ? (
+                        <p className="mt-0.5 text-muted">
+                          Located {business.address.landmark}.
+                        </p>
+                      ) : null}
+                      <div className="mt-2 flex flex-wrap gap-4 text-xs font-medium">
+                        <a
+                          href={mapDirectionsUrl(business.address.formatted)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-link"
+                        >
+                          Directions
+                        </a>
+                        <a
+                          href={mapSearchUrl(business.address.formatted)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-link"
+                        >
+                          Open in Google Maps
+                        </a>
+                      </div>
+                    </dd>
+                  </div>
+                ) : null}
+
+                {business.gettingThere.length > 0 ? (
+                  <div>
+                    <dt className="eyebrow">Getting here</dt>
+                    <dd className="mt-1.5">
+                      <ul className="space-y-1.5 text-muted">
+                        {business.gettingThere.map((line) => (
+                          <li key={line}>{line}</li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                ) : null}
+              </dl>
+            </div>
+
+            {hoursSummary.length > 0 ? (
+              <div className="rounded-[2rem] border-[1.5px] border-line bg-surface p-6 sm:p-7">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="font-display text-2xl text-ink">Studio hours</h2>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-line bg-band/70 px-3 py-1 text-xs font-medium text-ink">
+                    <span className="size-2 rounded-full bg-saffron" aria-hidden="true" />
+                    <OpenBadge hours={business.hours} />
+                  </span>
+                </div>
+                <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
+                  {hoursSummary.map((row) => (
+                    <div key={row.days} className="contents">
+                      <dt className="font-medium text-ink">{row.days}</dt>
+                      <dd className="tabular text-muted">{row.hours}</dd>
                     </div>
-                  </dd>
-                </div>
-
-                <div>
-                  <dt className="eyebrow">Getting here</dt>
-                  <dd className="mt-1.5">
-                    <ul className="space-y-1.5 text-muted">
-                      {business.gettingThere.map((line) => (
-                        <li key={line}>{line}</li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
-              </dl>
-            </div>
-
-            <div className="rounded-[2rem] border-[1.5px] border-line bg-surface p-6 sm:p-7">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-display text-2xl text-ink">Studio hours</h2>
-                <span className="inline-flex items-center gap-2 rounded-full border border-line bg-band/70 px-3 py-1 text-xs font-medium text-ink">
-                  <span className="size-2 rounded-full bg-saffron" aria-hidden="true" />
-                  <OpenBadge hours={business.hours} />
-                </span>
+                  ))}
+                </dl>
+                <TimeZoneNote />
               </div>
-              <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
-                <dt className="font-medium text-ink">Monday – Friday</dt>
-                <dd className="tabular text-muted">06:00 – 20:30</dd>
-                <dt className="font-medium text-ink">Saturday</dt>
-                <dd className="tabular text-muted">07:00 – 18:00</dd>
-                <dt className="font-medium text-ink">Sunday</dt>
-                <dd className="tabular text-muted">07:30 – 13:00</dd>
-              </dl>
-              <TimeZoneNote />
-            </div>
+            ) : null}
           </aside>
         </div>
 
         {/* Full-width GoogleMap below */}
-        <section aria-labelledby="studio-map-heading" className="mt-12">
-          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="studio-map-heading" className="font-display text-2xl text-ink">
-              By Lake Merritt &amp; the Pergola
-            </h2>
-            <p className="text-sm text-muted">{business.address.formatted}</p>
-          </div>
-          <div className="overflow-hidden rounded-[2rem] border-[1.5px] border-line bg-surface p-2">
-            <GoogleMap
-              address={business.address.formatted}
-              title="Sunrise Lotus Yoga near the Lake Merritt Pergola"
-            />
-          </div>
-        </section>
+        {business.address.formatted ? (
+          <section aria-labelledby="studio-map-heading" className="mt-12">
+            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="studio-map-heading" className="font-display text-2xl text-ink">
+                By Lake Merritt &amp; the Pergola
+              </h2>
+              <p className="text-sm text-muted">{business.address.formatted}</p>
+            </div>
+            <div className="overflow-hidden rounded-[2rem] border-[1.5px] border-line bg-surface p-2">
+              <GoogleMap
+                address={business.address.formatted}
+                title={`Map showing ${business.name}`}
+              />
+            </div>
+          </section>
+        ) : null}
       </div>
     </>
   );

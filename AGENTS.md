@@ -17,7 +17,7 @@ The `.claude/skills/` folder holds `write-plan` (drafts `plan/PLAN.md`) and `cle
 
 ## Structure and content
 
-`content/business.ts` holds the starter's shared business details and sample copy. When building a
+`content/business.ts` holds the shared business details (`headline`, `introduction`, `publicEmail`, `publicPhone`, `mapAddress`, `studioLandmark`, `openingSchedule`, `useDemoHours`, `studioGettingThere`), which `jamstacks/setup.json` binds to the portal setup form alongside `components/studio-details.tsx` (`footerLocality`, `footerTagline`). When building a
 site, write page-specific copy directly in the route's `app/**/page.tsx` as JSX children of named React
 components. Put headings, calls to action, labels and captions in page order. Backing components
 own the semantic markup, Tailwind styles, accessibility and behavior. Keep typed data in `content/`

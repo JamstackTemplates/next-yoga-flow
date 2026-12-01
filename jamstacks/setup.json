@@ -1,0 +1,499 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Website title",
+        "maxLength": 100
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120,
+        "description": "Main headline shown in the homepage hero."
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "description": "Introduce your yoga studio in your own words.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Physical address",
+        "description": "Shown on the public website and used for Google Maps.",
+        "additionalProperties": false,
+        "properties": {
+          "streetAddress": {
+            "type": "string",
+            "title": "Street address",
+            "maxLength": 150,
+            "ui": {
+              "autocomplete": "street-address"
+            }
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Town or city",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "Region",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postcode",
+            "maxLength": 30,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country",
+              "placeholder": "US"
+            }
+          }
+        },
+        "required": [
+          "streetAddress",
+          "addressLocality",
+          "addressCountry"
+        ]
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Studio hours",
+        "description": "Use 24-hour times such as 06:00–20:30. Leave a day blank if you’re closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "06:00–20:30"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "06:00–20:30"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "06:00–20:30"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "06:00–20:30"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "06:00–20:30"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "07:00–18:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "07:30–13:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "app/classes/page.tsx": "5dabb819421b501ef7394bd1b981640c9c090ed6654063899243df0b77445b2f",
+    "app/contact/page.tsx": "8229460cd2e28a232ffc594e8f0d614db2c8c65db64346e4d6b34bb4bee2a355",
+    "app/layout.tsx": "f9ae53f5567590536bf2c640f60a9a367126fafad19c1130145b01c75542d8ee",
+    "app/new-here/page.tsx": "a2b0612a4cdbf71d9fdfe6797078b82533345bcf051c54d97b8fe44fff832f62",
+    "app/page.tsx": "18f7c4eaa711d971eb3a52e55a42f57e79ed87ed2a906acc0372e8081ac26c78",
+    "app/teachers/page.tsx": "585316bfc07313d904fbc7c3f6ba9bb62ae2d9e930f7a21b0564eda8e4cf72ae",
+    "components/studio-details.tsx": "c228471cd3763fa31302c65b6556cb8d43604b88c44d87dcd4ac00ec326f90c5",
+    "content/business.ts": "33aecff2a9bebcfb85192aa2632fe141152ee677d139f0bd23a904e3f553b80b",
+    "content/teachers.ts": "e101530ca9f4dc485dee01e627f03214c46f3816e5f93d73ef73681ba5166651",
+    "content/timetable.ts": "7097de72fb4e96d7574dbf174f319c88e200ceaff12bbfe134a91693bf6f7c2c",
+    "site.config.json": "105f8a565ba1107bdb07e2c5c300418aaea9da051fbac39ca32752da8b86c339"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Gentle yoga for the first light of the day.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"Slow classes by Lake Merritt, from 6:30 sunrise flow to Sunday yoga nidra. Mats, props and tea are on us; just bring yourself.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"hello@sunriselotus.yoga\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"(510) 555-0147\"",
+      "format": "tsValue"
+    },
+    "address": {
+      "file": "content/business.ts",
+      "find": "\"1420 Lakeshore Avenue, Oakland, CA, 94606, US\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "(?<street>.+), (?<city>[^,]+), (?<region>[^,]+), (?<postal>[^,]+), (?<country>[A-Z]{2})",
+        "fields": {
+          "streetAddress": "street",
+          "addressLocality": "city",
+          "addressRegion": "region",
+          "postalCode": "postal",
+          "addressCountry": "country"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.streetAddress",
+              "address.addressLocality",
+              "address.addressRegion",
+              "address.postalCode",
+              "address.addressCountry"
+            ],
+            "separator": ", "
+          }
+        ]
+      }
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Mo-Fr 06:00–20:30; Sa 07:00–18:00; Su 07:30–13:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Mo-Fr (?<weekday>[^;]+); Sa (?<saturday>[^;]+); Su (?<sunday>[^;]+)",
+        "fields": {
+          "monday": "weekday",
+          "tuesday": "weekday",
+          "wednesday": "weekday",
+          "thursday": "weekday",
+          "friday": "weekday",
+          "saturday": "saturday",
+          "sunday": "sunday"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    }
+  },
+  "textReplacements": [
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "\"Slow classes by Lake Merritt, from 6:30 sunrise flow to Sunday yoga nidra. Mats, props and tea are on us; just bring yourself.\"",
+      "format": "tsValue",
+      "replace": "Slow, unhurried classes from morning flow to evening restorative and yoga nidra. Mats, props and tea are on us; just bring yourself."
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "\"a short walk from the Lake Merritt Pergola\"",
+      "format": "tsValue",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "hours"
+      ],
+      "file": "content/business.ts",
+      "find": "export const useDemoHours: boolean = true;",
+      "replace": "export const useDemoHours: boolean = false;"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "export const studioGettingThere: readonly string[] = [\n  'Street parking along Lakeshore Avenue right outside the studio.',\n  'Covered bike rack beside the front door.',\n  'About 15 minutes’ walk around the lake from 19th Street Oakland BART.',\n];",
+      "replace": "export const studioGettingThere: readonly string[] = [];"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "components/studio-details.tsx",
+      "find": "\"LAKE MERRITT\"",
+      "format": "tsValue",
+      "fromField": "address.addressLocality"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "components/studio-details.tsx",
+      "find": "\"Gentle classes by Lake Merritt, Oakland\"",
+      "format": "tsValue",
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.addressLocality",
+              "address.addressRegion"
+            ],
+            "separator": ", ",
+            "prefix": "Gentle classes in ",
+            "empty": "Gentle yoga classes"
+          }
+        ]
+      }
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/layout.tsx",
+      "find": " by Lake Merritt",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/page.tsx",
+      "find": "By the water",
+      "replace": "Visit the studio"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/contact/page.tsx",
+      "find": "By Lake Merritt &amp; the Pergola",
+      "replace": "Find our studio"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/classes/page.tsx",
+      "find": "crosses Lake Merritt.",
+      "replace": "fills the room."
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/teachers/page.tsx",
+      "find": "East Bay ",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/new-here/page.tsx",
+      "find": "BART or traffic",
+      "replace": "transit or traffic"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/new-here/page.tsx",
+      "find": "There is metered and residential street parking along Lakeshore Avenue, a covered bike rack right by our door, and an easy 15-minute walk around Lake Merritt from 19th Street Oakland BART.",
+      "replace": "Check our Contact page for directions, parking and nearby transit options."
+    },
+    {
+      "whenChanged": [
+        "name",
+        "address"
+      ],
+      "file": "content/teachers.ts",
+      "find": "Sunrise Lotus after ten years of teaching early classes around the East Bay",
+      "replace": "the studio after ten years of teaching early classes"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/teachers.ts",
+      "find": "the Oakland hills",
+      "replace": "local hills"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/teachers.ts",
+      "find": "over Lake Merritt.",
+      "replace": "outside."
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/timetable.ts",
+      "find": "toward Lake Merritt.",
+      "replace": "outside."
+    }
+  ]
+}

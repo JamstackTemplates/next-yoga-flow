@@ -86,7 +86,7 @@ export function PondPergolaVignette({ className = 'w-full max-w-md h-auto', ...p
       viewBox="0 0 420 300"
       fill="none"
       role="img"
-      aria-label="Illustration of the Lake Merritt Pergola colonnade reflected in calm ripples beneath a sunrise sky."
+      aria-label="Illustration of a waterside pergola colonnade reflected in calm ripples beneath a sunrise sky."
       className={className}
       {...props}
     >
@@ -199,7 +199,7 @@ export function PergolaHorizon({ className = 'w-full h-auto', ...props }: SVGPro
       viewBox="0 0 760 420"
       fill="none"
       role="img"
-      aria-label="The Lake Merritt Pergola colonnade at the water's edge, with the afternoon sun lowering behind it and its reflection broken by ripples."
+      aria-label="A waterside pergola colonnade at the water's edge, with the afternoon sun lowering behind it and its reflection broken by ripples."
       className={className}
       {...props}
     >

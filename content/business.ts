@@ -1,45 +1,54 @@
-import type { OpeningHours } from '../lib/hours.ts';
+import config from '../site.config.json' with { type: 'json' };
+import { parseOpeningHours, type OpeningHours } from '../lib/hours.ts';
 
-/**
- * Shared business details for Sunrise Lotus Yoga.
- * Used across pages, metadata, opening-hours badges, Google Maps and schema.org JSON-LD.
- * When renaming the studio, also update `site.config.json`'s `name`.
- */
+/** Homepage hero headline. */
+export const headline: string = "Gentle yoga for the first light of the day.";
+/** Plain-text studio introduction. */
+export const introduction: string = "Slow classes by Lake Merritt, from 6:30 sunrise flow to Sunday yoga nidra. Mats, props and tea are on us; just bring yourself.";
+/** Public enquiry email, always visible on Contact and in the footer. */
+export const publicEmail = "hello@sunriselotus.yoga";
+/** Public telephone number, or "" when omitted. */
+export const publicPhone: string = "(510) 555-0147";
+/** Single-line formatted address used for display, map links and JSON-LD, or "" when omitted. */
+export const mapAddress: string = "1420 Lakeshore Avenue, Oakland, CA, 94606, US";
+/** Nearby public landmark phrase shown in demo location copy, cleared when address is customized. */
+export const studioLandmark: string = "a short walk from the Lake Merritt Pergola";
+/** Weekly studio opening schedule in local time, or "" when omitted. */
+export const openingSchedule: string = "Mo-Fr 06:00–20:30; Sa 07:00–18:00; Su 07:30–13:00";
+/** True on the unmodified demo template; switched to false when opening hours are customized. */
+export const useDemoHours: boolean = true;
+/** Arrival, parking, bike and transit details, cleared when address is customized. */
+export const studioGettingThere: readonly string[] = [
+  'Street parking along Lakeshore Avenue right outside the studio.',
+  'Covered bike rack beside the front door.',
+  'About 15 minutes’ walk around the lake from 19th Street Oakland BART.',
+];
+
 export interface BusinessAddress {
-  /** Street number and name. */
-  street: string;
-  /** City name. */
-  city: string;
-  /** Two-letter state or region code. */
-  state: string;
-  /** Postal or ZIP code. */
-  postalCode: string;
-  /** Two-letter ISO country code. */
-  country: string;
-  /** Single-line formatted address used for display and map links. */
+  /** Single-line formatted address used for display and map links, or "" when omitted. */
   formatted: string;
-  /** Nearby public landmark phrase shown in location copy. */
+  /** Nearby public landmark phrase shown in location copy, or "" when omitted. */
   landmark: string;
 }
 
 export interface Business {
-  /** Public display name; keep in sync with site.config.json. */
+  /** Public display name from site.config.json. */
   name: string;
   /** Short headline for the home page and fallback metadata. */
   tagline: string;
   /** Plain-text studio introduction. */
   introduction: string;
-  /** Public meta description used for search and social previews. */
+  /** Public meta description from site.config.json. */
   metaDescription: string;
   /** Public enquiry email, always visible on Contact and in the footer. */
   email: string;
-  /** Public telephone number. */
+  /** Public telephone number, or "" when omitted. */
   phone: string;
   /** Studio street address and nearby landmark. */
   address: BusinessAddress;
   /** Arrival, parking, bike and transit details. */
   gettingThere: readonly string[];
-  /** Seven same-day studio opening intervals; never crossing midnight. */
+  /** Seven same-day studio opening intervals, or [] when omitted. */
   hours: readonly OpeningHours[];
   /** Contact copy; the hosted Jamstacks form supports name, email and message only. */
   enquiries: {
@@ -53,37 +62,18 @@ export interface Business {
 }
 
 export const business: Business = {
-  name: 'Sunrise Lotus Yoga',
-  tagline: 'Gentle yoga for the first light of the day.',
-  introduction:
-    'Slow classes by Lake Merritt, from 6:30 sunrise flow to Sunday yoga nidra. Mats, props and tea are on us; just bring yourself.',
-  metaDescription:
-    'Gentle yoga by Lake Merritt, Oakland: sunrise flow, yin, restorative and prenatal classes, a weekly timetable, kind teachers and a $45 intro fortnight.',
-  email: 'hello@sunriselotus.yoga',
-  phone: '(510) 555-0147',
+  name: config.name,
+  tagline: headline,
+  introduction,
+  metaDescription: config.description,
+  email: publicEmail,
+  phone: publicPhone,
   address: {
-    street: '1420 Lakeshore Avenue',
-    city: 'Oakland',
-    state: 'CA',
-    postalCode: '94606',
-    country: 'US',
-    formatted: '1420 Lakeshore Avenue, Oakland, CA 94606',
-    landmark: 'a short walk from the Lake Merritt Pergola',
+    formatted: mapAddress,
+    landmark: studioLandmark,
   },
-  gettingThere: [
-    'Street parking along Lakeshore Avenue right outside the studio.',
-    'Covered bike rack beside the front door.',
-    'About 15 minutes’ walk around the lake from 19th Street Oakland BART.',
-  ],
-  hours: [
-    { day: 'Monday', opens: '06:00', closes: '20:30' },
-    { day: 'Tuesday', opens: '06:00', closes: '20:30' },
-    { day: 'Wednesday', opens: '06:00', closes: '20:30' },
-    { day: 'Thursday', opens: '06:00', closes: '20:30' },
-    { day: 'Friday', opens: '06:00', closes: '20:30' },
-    { day: 'Saturday', opens: '07:00', closes: '18:00' },
-    { day: 'Sunday', opens: '07:30', closes: '13:00' },
-  ],
+  gettingThere: studioGettingThere,
+  hours: parseOpeningHours(openingSchedule),
   enquiries: {
     title: 'Say hello before your first class',
     introduction:

@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import { CtaBand } from '../../components/cta-band';
 import { FounderQuoteBand, TeachersAlmanac } from '../../components/inner-sections';
 import { PageHead } from '../../components/page-head';
+import { business } from '../../content/business';
 import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Teachers',
-  description:
-    'Meet the six teachers at Sunrise Lotus Yoga by Lake Merritt: Maya Okafor, Daniel Reyes, Priya Nair, Hana Sato, Elena Brooks and Theo Lindqvist.',
+  description: `Meet the six teachers at ${business.name}: Maya Okafor, Daniel Reyes, Priya Nair, Hana Sato, Elena Brooks and Theo Lindqvist.`,
   alternates: { canonical: absoluteUrl('/teachers/') },
 };
 

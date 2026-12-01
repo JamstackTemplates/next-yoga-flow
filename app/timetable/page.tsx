@@ -4,14 +4,14 @@ import { NextClassChip } from '../../components/next-class-chip';
 import { PageHead } from '../../components/page-head';
 import { TimeZoneNote } from '../../components/time-zone-note';
 import { WeekTimetable } from '../../components/week-timetable';
+import { business } from '../../content/business';
 import { formatUsd, introOffer } from '../../content/pricing';
 import { rooms, timetableNotice } from '../../content/timetable';
 import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Timetable',
-  description:
-    'Weekly recurring yoga timetable at Sunrise Lotus Yoga by Lake Merritt: sunrise flow, gentle hatha, slow flow, yin, restorative, prenatal, chair yoga, yoga nidra and breathwork.',
+  description: `Weekly recurring yoga timetable at ${business.name}: sunrise flow, gentle hatha, slow flow, yin, restorative, prenatal, chair yoga, yoga nidra and breathwork.`,
   alternates: { canonical: absoluteUrl('/timetable/') },
 };
 

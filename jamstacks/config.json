@@ -5,11 +5,19 @@
   "type": "yoga",
   "style": "flow",
   "internal": false,
-  "components": ["support-form"],
+  "components": [
+    "support-form"
+  ],
   "configFile": "site.config.json",
   "screenshots": {
     "light": "jamstacks/home-light.jpg",
     "dark": "jamstacks/home-dark.jpg",
-    "theme": { "strategy": "media" }
+    "theme": {
+      "strategy": "media"
+    }
+  },
+  "setup": {
+    "path": "jamstacks/setup.json",
+    "sha256": "c2de44957d75c114e409fb02c5b327a296ba99f7ebcd7b57453d2989e21181bb"
   }
 }

@@ -3,6 +3,7 @@
 import { DarkModeToggle } from 'jamstacks';
 import { usePathname } from 'next/navigation';
 import { useEffect, useId, useState } from 'react';
+import { business } from '../content/business';
 import { introOffer } from '../content/pricing';
 import { LotusSunMark } from './art/lotus-sun-mark';
 import { SiteLink } from './site-link';
@@ -19,6 +20,9 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuId = useId();
+  const split = /^(.+?)\s+(Yoga Studio|Yoga|Pilates & Yoga|Movement Studio)$/i.exec(business.name.trim());
+  const wordmarkPrimary = split ? split[1] : business.name;
+  const wordmarkSecondary = split ? split[2] : '';
 
   useEffect(() => {
     setMenuOpen(false);
@@ -43,11 +47,13 @@ export function SiteHeader() {
           <LotusSunMark className="size-10 shrink-0 sm:size-11" />
           <span className="flex flex-col leading-none">
             <span className="font-display text-[1.2rem] tracking-tight text-ink sm:text-[1.35rem]">
-              Sunrise Lotus
+              {wordmarkPrimary}
             </span>
-            <span className="mt-0.5 text-[0.66rem] font-semibold tracking-[0.28em] uppercase text-muted">
-              YOGA
-            </span>
+            {wordmarkSecondary ? (
+              <span className="mt-0.5 text-[0.66rem] font-semibold tracking-[0.28em] uppercase text-muted">
+                {wordmarkSecondary}
+              </span>
+            ) : null}
           </span>
         </SiteLink>
 

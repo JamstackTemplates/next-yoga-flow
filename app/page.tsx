@@ -45,11 +45,8 @@ export default function HomePage() {
     <>
       {/* 1. Theme-aware illustrated hero */}
       <HomeHero>
-        <HomeHero.Heading>Gentle yoga for the first light of the day.</HomeHero.Heading>
-        <HomeHero.Introduction>
-          Slow classes by Lake Merritt, from 6:30 sunrise flow to Sunday yoga nidra. Mats, props and
-          tea are on us; just bring yourself.
-        </HomeHero.Introduction>
+        <HomeHero.Heading>{business.tagline}</HomeHero.Heading>
+        <HomeHero.Introduction>{business.introduction}</HomeHero.Introduction>
         <HomeHero.Actions>
           <HomeHero.Primary href="/new-here/">
             Start the {formatUsd(introOffer.price)} {introOffer.name}
@@ -59,7 +56,13 @@ export default function HomePage() {
           </HomeHero.Secondary>
         </HomeHero.Actions>
         <HomeHero.Footer
-          addressNote={`${business.address.formatted} · ${business.address.landmark}`}
+          addressNote={
+            business.address.formatted
+              ? business.address.landmark
+                ? `${business.address.formatted} · ${business.address.landmark}`
+                : business.address.formatted
+              : null
+          }
         />
       </HomeHero>
 
@@ -107,7 +110,11 @@ export default function HomePage() {
       <VisitStudioBand
         eyebrow="By the water"
         heading="Find the studio"
-        landmarkNote={`Just ${business.address.landmark}, with morning light pouring across Lakeshore Avenue.`}
+        landmarkNote={
+          business.address.landmark
+            ? `Just ${business.address.landmark}, with morning light pouring across Lakeshore Avenue.`
+            : null
+        }
         contactCta="Map & say hello"
       />
 
